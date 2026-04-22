@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AH's Coffee | Brewed to Perfection</title>
+    <meta name="description"
+        content="AH's Coffee - Premium artisanal coffee blends. Experience our Dark Espresso, Vanilla French, and Hazelnut Brew. Ethically sourced and roasted to perfection.">
+    <meta name="keywords"
+        content="coffee, artisanal coffee, dark roast, espresso, vanilla coffee, hazelnut coffee, premium coffee beans">
+    <meta property="og:title" content="AH's Coffee | Brewed to Perfection">
+    <meta property="og:description" content="Discover the finest coffee blends. Crafted for the connoisseur.">
+    <meta property="og:image" content="https://your-domain.com/social-image.jpg">
+    <!-- Placeholder -->
+    <meta property="og:type" content="website">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+
+    <!-- Performance Optimization: Preload LCP Video -->
+    <link rel="preload" as="video" href="videos/dark-espresso-shot.mp4" type="video/mp4">
+
+    <style>
+        /* Lenis Smooth Scroll */
+
+        html.lenis,
+        html.lenis body {
+            height: auto;
+        }
+
+        .lenis.lenis-smooth {
+            scroll-behavior: auto !important;
+        }
+
+        .lenis.lenis-smooth [data-lenis-prevent] {
+            overscroll-behavior: contain;
+        }
+
+        .lenis.lenis-stopped {
+            overflow: hidden;
+        }
+
+        .lenis.lenis-scrolling iframe {
+            pointer-events: none;
+        }
+
+        /* Navigation Styles */
+
+        .nav-container {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            padding: 40px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-sizing: border-box;
+            pointer-events: none;
+            /* Let clicks pass through, children need auto */
+        }
+
+        .nav-container>* {
+            pointer-events: auto;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: #FFF;
+            text-decoration: none;
+            font-style: italic;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-link {
+            color: #FFF;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .nav-link:hover {
+            opacity: 1;
+        }
+
+        .nav-link.active {
+            opacity: 1;
+            border-bottom: 2px solid #FFF;
+            padding-bottom: 4px;
+        }
+    </style>
+
+    <!-- Swiper & Custom Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!-- Shopify Web Components -->
+    <script type="module" src="https://cdn.shopify.com/storefront/web-components.js"></script>
+
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <script type="module" crossorigin src="/assets/main-BR02q8wZ.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="stylesheet" crossorigin href="/assets/main-8sQ5K-BQ.css">
+    <link rel="stylesheet" crossorigin href="/assets/hero-carousel-CnunoMxY.css">
+    <link rel="stylesheet" crossorigin href="/assets/products-uJsIFCUL.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="nav-container">
+        <a class='logo' href='/'>AH's Coffee</a>
+        <div class="nav-links">
+            <a class='nav-link active' href='/'>Home</a>
+            <a class='nav-link' href='/collections'>Shop</a>
+            <a class='nav-link' href='/blog'>Journal</a>
+            <a class='nav-link' href='/testimonials'>Stories</a>
+        </div>
+
+        <!-- Cart Toggle -->
+        <button onclick="document.getElementById('cart').showModal()"
+            style="background: none; border: none; cursor: pointer; color: #FFF;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path
+                    d="M9 20C9 21.1046 8.10457 22 7 22C5.89543 22 5 21.1046 5 20C5 18.8954 5.89543 18 7 18C8.10457 18 9 18.8954 9 20Z"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path
+                    d="M20 20C20 21.1046 19.1046 22 18 22C16.8954 22 16 21.1046 16 20C16 18.8954 16.8954 18 18 18C19.1046 18 20 18.8954 20 20Z"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path
+                    d="M1 1H3.79057C4.24925 1 4.6346 1.34407 4.693 1.79975L6.61517 16.7915C6.73197 17.7027 7.50262 18.3744 8.4208 18.3744H18.7892C19.7074 18.3744 20.478 17.7027 20.5948 16.7916L22 5.8125H5.25"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+        </button>
+    </nav>
+
+    <!-- Initialize Lenis -->
+    <script>
+        const lenis = new Lenis()
+
+        lenis.on('scroll', (e) => {
+            // console.log(e)
+        })
+
+        function raf(time) {
+            lenis.raf(time)
+            requestAnimationFrame(raf)
+        }
+
+        requestAnimationFrame(raf)
+    </script>
+
+    <!-- ===================================
+       HERO VIDEO CAROUSEL SECTION
+       =================================== -->
+    <section id="hero-carousel" class="hero-carousel">
+        <div class="carousel-container">
+
+            <!-- Slide 1: Dark Espresso -->
+            <div class="carousel-slide active" data-slide="0">
+                <video class="carousel-video" autoplay loop muted playsinline poster="">
+                    <source src="videos/dark-espresso-shot.mp4" type="video/mp4">
+                </video>
+                <!-- Overlay removed as requested -->
+
+                <div class="carousel-content-split">
+                    <!-- Top Left Content -->
+                    <div class="hero-top-left">
+                        <p class="carousel-label">SIGNATURE BLEND</p>
+                        <h1 class="carousel-headline">Dark Espresso</h1>
+                        <p class="carousel-tagline">Bold, intense, unforgettable.</p>
+                    </div>
+
+                    <!-- Bottom Right Content -->
+                    <div class="hero-bottom-right">
+                        <p class="carousel-description">
+                            Rich Arabica beans roasted to perfection for a deep, robust flavor that awakens your senses.
+                        </p>
+                        <div class="carousel-price">
+                            <span class="price-amount">₹899</span>
+                            <span class="price-unit">per 250g bag</span>
+                        </div>
+                        <div class="carousel-cta">
+                            <button class="btn-primary" onclick="scrollToProducts('dark-espresso')">
+                                Shop Dark Espresso
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2: Vanilla French -->
+            <div class="carousel-slide" data-slide="1">
+                <video class="carousel-video" loop muted playsinline preload="none" poster="">
+                    <source src="videos/vanilla-french-complete.mp4" type="video/mp4">
+                </video>
+
+                <div class="carousel-content-split">
+                    <div class="hero-top-left">
+                        <p class="carousel-label">PREMIUM ROAST</p>
+                        <h1 class="carousel-headline">Vanilla French</h1>
+                        <p class="carousel-tagline">Smooth, sweet, elegant.</p>
+                    </div>
+
+                    <div class="hero-bottom-right">
+                        <p class="carousel-description">
+                            Velvety French roast kissed with natural Madagascar vanilla for a luxurious morning ritual.
+                        </p>
+                        <div class="carousel-price">
+                            <span class="price-amount">₹999</span>
+                            <span class="price-unit">per 250g bag</span>
+                        </div>
+                        <div class="carousel-cta">
+                            <button class="btn-primary" onclick="scrollToProducts('vanilla-french')">
+                                Shop Vanilla French
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3: Hazelnut Brew -->
+            <div class="carousel-slide" data-slide="2">
+                <video class="carousel-video" loop muted playsinline preload="none" poster="">
+                    <source src="videos/hazelnut-brew-complete.mp4" type="video/mp4">
+                </video>
+
+                <div class="carousel-content-split">
+                    <div class="hero-top-left">
+                        <p class="carousel-label">SEASONAL FAVORITE</p>
+                        <h1 class="carousel-headline">Hazelnut Brew</h1>
+                        <p class="carousel-tagline">Nutty, warm, comforting.</p>
+                    </div>
+
+                    <div class="hero-bottom-right">
+                        <p class="carousel-description">
+                            European hazelnut meets medium roast for a cozy, aromatic experience perfect for any time of
+                            day.
+                        </p>
+                        <div class="carousel-price">
+                            <span class="price-amount">₹999</span>
+                            <span class="price-unit">per 250g bag</span>
+                        </div>
+                        <div class="carousel-cta">
+                            <button class="btn-primary" onclick="scrollToProducts('hazelnut-brew')">
+                                Shop Hazelnut Brew
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Navigation Arrows -->
+        <button class="carousel-nav carousel-nav--prev" onclick="prevSlide()" aria-label="Previous coffee">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+        </button>
+        <button class="carousel-nav carousel-nav--next" onclick="nextSlide()" aria-label="Next coffee">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+        </button>
+
+        <!-- Pagination Dots -->
+        <div class="carousel-pagination">
+            <button class="pagination-dot active" onclick="goToSlide(0)" aria-label="Go to Dark Espresso"></button>
+            <button class="pagination-dot" onclick="goToSlide(1)" aria-label="Go to Vanilla French"></button>
+            <button class="pagination-dot" onclick="goToSlide(2)" aria-label="Go to Hazelnut Brew"></button>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator">
+            <p>Scroll to explore</p>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M10 4V16M10 16L6 12M10 16L14 12" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" />
+            </svg>
+        </div>
+    </section>
+
+    <!-- ===================================
+       THE RITUAL SECTION (Showcase)
+       =================================== -->
+    <section id="about"
+        style="position: relative; padding: 120px 0; background-color: var(--color-espresso); color: #FFF; overflow: hidden;">
+        <div class="container" style="position: relative; z-index: 2;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;">
+                <div>
+                    <span
+                        style="color: var(--color-caramel); font-size: 13px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; display: block; margin-bottom: 16px;">The
+                        Ritual</span>
+                    <h2 style="font-size: 48px; margin-bottom: 24px; color: #FFF;">Perfect Pour, Every Time</h2>
+                    <p
+                        style="font-size: 18px; line-height: 1.7; opacity: 0.9; margin-bottom: 32px; color: rgba(255,255,255,0.8);">
+                        Coffee isn't just a beverage; it's a moment of pause in a chaotic world. Watch as we master the
+                        art of the pour, delivering liquid gold straight to your cup.
+                    </p>
+                    <button class="btn-secondary"
+                        onclick="document.getElementById('products').scrollIntoView({behavior: 'smooth'})">
+                        Experience It
+                    </button>
+                </div>
+                <div
+                    style="position: relative; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.3);">
+                    <video class="lazy-video" loop muted playsinline preload="none"
+                        style="width: 100%; display: block;">
+                        <source src="videos/coffee-dripping.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+        </div>
+        <!-- Background Texture/Gradient -->
+        <div
+            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 70% 30%, rgba(93, 64, 55, 0.4) 0%, transparent 60%); z-index: 1;">
+        </div>
+    </section>
+
+
+    <!-- ===================================
+       TESTIMONIALS SECTION (Inspiration: Assembly)
+       =================================== -->
+    <section class="testimonials-section">
+        <div class="container">
+            <h2 class="section-title text-center">What Our Customers Say</h2>
+
+            <div class="testimonials-slider">
+                <!-- Card 1 -->
+                <div class="testimonial-card">
+                    <div class="tc-header">
+                        <div class="tc-user-info">
+                            <span class="tc-name">Shaunak Mazumder</span>
+                            <div class="tc-rating">★★★★★</div>
+                        </div>
+                        <span class="tc-verified"> <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                                <path d="M10 3L4.5 8.5L2 6" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg> Verified Customer</span>
+                    </div>
+                    <p class="tc-content">"Well rounded coffee - always tastes good. More options for delivery that
+                        don't cost so much or some kind of subscription that doesn't involve paying roy..."</p>
+                    <span class="tc-date">3 days ago</span>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="testimonial-card">
+                    <div class="tc-header">
+                        <div class="tc-user-info">
+                            <span class="tc-name">Anonymous</span>
+                            <div class="tc-rating">★★★★★</div>
+                        </div>
+                        <span class="tc-verified"> <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                                <path d="M10 3L4.5 8.5L2 6" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg> Verified Customer</span>
+                    </div>
+                    <p class="tc-content">"Wonderfully fresh coffee beans with amazing flavour! The aroma alone fills
+                        the room the moment you open the bag."</p>
+                    <span class="tc-date">1 week ago</span>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="testimonial-card">
+                    <div class="tc-header">
+                        <div class="tc-user-info">
+                            <span class="tc-name">Birgitte Woehlk</span>
+                            <div class="tc-rating">★★★★★</div>
+                        </div>
+                        <span class="tc-verified"> <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                                <path d="M10 3L4.5 8.5L2 6" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg> Verified Customer</span>
+                    </div>
+                    <p class="tc-content">"I've stopped going out to get a coffee because none compares to the amazing
+                        coffee I can make at home with the beautiful coffees from AH's."</p>
+                    <span class="tc-date">1 week ago</span>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="testimonial-card">
+                    <div class="tc-header">
+                        <div class="tc-user-info">
+                            <span class="tc-name">Alison Allen</span>
+                            <div class="tc-rating">★★★★★</div>
+                        </div>
+                        <span class="tc-verified"> <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                                <path d="M10 3L4.5 8.5L2 6" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg> Verified Customer</span>
+                    </div>
+                    <p class="tc-content">"I bought the coffee over Christmas and it still arrived in good time. The
+                        coffee grinds well, isn't too oily and makes a good cup of coffee."</p>
+                    <span class="tc-date">1 week ago</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="products-section">
+        <div class="container">
+
+            <div class="section-header">
+                <p class="section-label">OUR COLLECTION</p>
+                <h2 class="section-headline">Discover Our Coffees</h2>
+                <p class="section-description">
+                    From bold espressos to smooth vanilla blends, find your perfect cup.
+                </p>
+            </div>
+
+            <div class="products-grid">
+
+                <!-- Product 1: Dark Espresso -->
+                <div class="product-card" id="dark-espresso">
+                    <div class="product-card__image-wrapper">
+                        <img src="assets/dark-espresso.png" alt="Dark Espresso" class="product-card__image">
+                        <span class="product-card__badge">SIGNATURE BLEND</span>
+                    </div>
+                    <div class="product-card__content">
+                        <div class="product-card__title">Dark Espresso</div>
+                        <p class="product-card__description">
+                            Rich Arabica beans roasted to perfection for a deep, robust flavor that awakens your senses.
+                        </p>
+                        <div class="product-card__price">₹899</div>
+                        <button class="btn-primary" onclick="document.getElementById('cart').showModal()">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="margin-right: 8px;">
+                                <path
+                                    d="M6 2L3 6V20C3 20.5304 3.21071 21.0391 3.58579 21.4142C3.96086 21.7893 4.46957 22 5 22H19C19.5304 22 20.0391 21.7893 20.4142 21.4142C20.7893 21.0391 21 20.5304 21 20V6L18 2H6Z"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M3 6H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path
+                                    d="M16 10C16 11.0609 15.5786 12.0783 14.8284 12.8284C14.0783 13.5786 13.0609 14 12 14C10.9391 14 9.92172 13.5786 9.17157 12.8284C8.42143 12.0783 8 11.0609 8 10"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 2: Vanilla French -->
+                <div class="product-card" id="vanilla-french">
+                    <div class="product-card__image-wrapper">
+                        <img src="assets/vanilla-french.png" alt="Vanilla French" class="product-card__image">
+                        <span class="product-card__badge">PREMIUM ROAST</span>
+                    </div>
+                    <div class="product-card__content">
+                        <div class="product-card__title">Vanilla French</div>
+                        <p class="product-card__description">
+                            Velvety French roast kissed with natural Madagascar vanilla for a luxurious morning ritual.
+                        </p>
+                        <div class="product-card__price">₹999</div>
+                        <button class="btn-primary" onclick="document.getElementById('cart').showModal()">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="margin-right: 8px;">
+                                <path
+                                    d="M6 2L3 6V20C3 20.5304 3.21071 21.0391 3.58579 21.4142C3.96086 21.7893 4.46957 22 5 22H19C19.5304 22 20.0391 21.7893 20.4142 21.4142C20.7893 21.0391 21 20.5304 21 20V6L18 2H6Z"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M3 6H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path
+                                    d="M16 10C16 11.0609 15.5786 12.0783 14.8284 12.8284C14.0783 13.5786 13.0609 14 12 14C10.9391 14 9.92172 13.5786 9.17157 12.8284C8.42143 12.0783 8 11.0609 8 10"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 3: Hazelnut Brew -->
+                <div class="product-card" id="hazelnut-brew">
+                    <div class="product-card__image-wrapper">
+                        <video class="product-card__image" autoplay loop muted playsinline>
+                            <source src="videos/hazelnut-brew-complete.mp4" type="video/mp4">
+                        </video>
+                        <span class="product-card__badge">SEASONAL FAVORITE</span>
+                    </div>
+                    <div class="product-card__content">
+                        <div class="product-card__title">Hazelnut Brew</div>
+                        <p class="product-card__description">
+                            European hazelnut meets medium roast for a cozy, aromatic experience perfect for any time of
+                            day.
+                        </p>
+                        <div class="product-card__price">₹999</div>
+                        <button class="btn-primary" onclick="document.getElementById('cart').showModal()">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="margin-right: 8px;">
+                                <path
+                                    d="M6 2L3 6V20C3 20.5304 3.21071 21.0391 3.58579 21.4142C3.96086 21.7893 4.46957 22 5 22H19C19.5304 22 20.0391 21.7893 20.4142 21.4142C20.7893 21.0391 21 20.5304 21 20V6L18 2H6Z"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M3 6H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path
+                                    d="M16 10C16 11.0609 15.5786 12.0783 14.8284 12.8284C14.0783 13.5786 13.0609 14 12 14C10.9391 14 9.92172 13.5786 9.17157 12.8284C8.42143 12.0783 8 11.0609 8 10"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+
+    <style>
+        /* New Sections CSS */
+
+        /* Testimonials */
+
+        .testimonials-section {
+            padding: 120px 0;
+            background-color: #FAFAFA;
+            /* Light clean background like image */
+            color: #121212;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            margin-bottom: 60px;
+            font-style: italic;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .testimonials-slider {
+            display: flex;
+            gap: 24px;
+            overflow-x: auto;
+            padding: 0 5%;
+            padding-bottom: 40px;
+            /* Space for scrollbar if any */
+            scrollbar-width: none;
+            /* Hide scrollbar Firefox */
+        }
+
+        .testimonials-slider::-webkit-scrollbar {
+            display: none;
+        }
+
+        .testimonial-card {
+            min-width: 320px;
+            background: #FFFFFF;
+            padding: 32px;
+            border: 1px solid #E5E5E5;
+            border-radius: 4px;
+            /* Proper sharp card look */
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            transition: transform 0.3s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .tc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+
+        .tc-name {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            display: block;
+        }
+
+        .tc-rating {
+            color: #C4A484;
+            /* Goldish */
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .tc-verified {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: #2C1810;
+            font-weight: 600;
+        }
+
+        .tc-content {
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            line-height: 1.6;
+            color: #444;
+            flex-grow: 1;
+            /* Push date to bottom */
+        }
+
+        .tc-date {
+            font-size: 12px;
+            color: #888;
+            align-self: flex-end;
+        }
+
+        /* Footer Socials */
+
+        .footer-socials {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-bottom: 40px;
+        }
+
+        .footer-social-link {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-social-link:hover {
+            color: #FFF;
+        }
+
+        /* Premium Video Sections */
+
+        .premium-video-section {
+            position: relative;
+            height: 80vh;
+            min-height: 600px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFF;
+        }
+
+        .premium-video-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        .premium-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            /* Darken for text readability */
+            z-index: 1;
+        }
+
+        .premium-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .premium-label {
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--color-caramel);
+            margin-bottom: 24px;
+            display: block;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+        }
+
+        .premium-headline {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(48px, 6vw, 80px);
+            line-height: 1.1;
+            margin-bottom: 32px;
+            font-style: italic;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease 0.2s;
+        }
+
+        .premium-text {
+            font-family: 'Inter', sans-serif;
+            font-size: 18px;
+            line-height: 1.6;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease 0.4s;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Animation on scroll (simple approach) */
+
+        .premium-video-section:hover .premium-label,
+        .premium-video-section:hover .premium-headline,
+        .premium-video-section:hover .premium-text {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Reveal classes for intersection observer if we added JS,
+    but hover is a good fallback or we can leave them visible by default if preferred.
+    Let's make them visible by default for simplicity or use a simple animation class */
+
+        .premium-video-section .premium-label,
+        .premium-video-section .premium-headline,
+        .premium-video-section .premium-text {
+            opacity: 1;
+            transform: none;
+        }
+    </style>
+
+    <!-- Configure Shopify Store -->
+    <shopify-store store-domain="rb6pqp-6r.myshopify.com" access-token="a31837b30db5329a3a4e58968889ce91" country="IN"
+        language="EN">
+    </shopify-store>
+
+    <!-- ===================================
+       THE ROAST (New Section)
+       =================================== -->
+    <section class="premium-video-section">
+        <video class="premium-video-bg lazy-video" loop muted playsinline preload="none">
+            <source src="videos/coffee-roasting.mp4" type="video/mp4">
+        </video>
+        <div class="premium-overlay" style="background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.8));">
+        </div>
+        <div class="premium-content">
+            <span class="premium-label">THE PROCESS</span>
+            <h2 class="premium-headline">Masterfully Roasted</h2>
+            <p class="premium-text">
+                We coax out the hidden flavors of every bean. The heat is our brush, the bean our canvas. Witness the
+                transformation from raw potential to aromatic perfection.
+            </p>
+        </div>
+    </section>
+
+    <!-- ===================================
+       THE GRIND (New Section)
+       =================================== -->
+    <section class="premium-video-section" style="height: 60vh;">
+        <video class="premium-video-bg lazy-video" loop muted playsinline preload="none">
+            <source src="videos/coffee-grinding.mp4" type="video/mp4">
+        </video>
+        <div class="premium-overlay" style="background: rgba(0,0,0,0.3);"></div>
+        <div class="premium-content" style="text-align: left; margin-left: 0; max-width: 1200px; width: 100%;">
+            <div style="max-width: 500px;">
+                <span class="premium-label" style="color: #FFF;">PRECISION</span>
+                <h2 class="premium-headline" style="font-size: 64px;">The Perfect Grind</h2>
+                <p class="premium-text" style="color: rgba(255,255,255,0.9); margin: 0;">
+                    Consistency is key. Our beans are ground moments before packaging to lock in the volatile oils that
+                    create that signature aroma.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================
+       THE EXTRACTION (New Section)
+       =================================== -->
+    <section class="premium-video-section">
+        <video class="premium-video-bg lazy-video" loop muted playsinline preload="none">
+            <source src="videos/coffee-extraction.mp4" type="video/mp4">
+        </video>
+        <div class="premium-overlay"
+            style="background: radial-gradient(circle, transparent 20%, rgba(0,0,0,0.8) 100%);">
+        </div>
+        <div class="premium-content">
+            <span class="premium-label">LIQUID GOLD</span>
+            <h2 class="premium-headline">The Extraction</h2>
+            <p class="premium-text">
+                The final moment of truth. Water meets coffee in a delicate dance of temperature and time, yielding a
+                cup that is rich, balanced, and utterly transcendent.
+            </p>
+        </div>
+    </section>
+
+    <!-- Product Modal -->
+    <dialog id="product-modal" class="product-modal">
+        <shopify-context id="product-modal-context" type="product" wait-for-update>
+            <template>
+                <div class="product-modal__container">
+                    <button class="product-modal__close"
+                        onclick="document.getElementById('product-modal').close();">&times;</button>
+                    <div class="product-modal__content">
+                        <div class="product-modal__grid">
+                            <div class="product-modal__image">
+                                <shopify-media width="500" height="500"
+                                    query="product.selectedOrFirstAvailableVariant.image"></shopify-media>
+                            </div>
+                            <div class="product-modal__details">
+                                <h2 class="product-modal__title"><shopify-data query="product.title"></shopify-data>
+                                </h2>
+                                <div class="product-modal__price"><shopify-money format="money_with_currency"
+                                        query="product.selectedOrFirstAvailableVariant.price"></shopify-money></div>
+                                <div class="product-modal__description"><shopify-data
+                                        query="product.descriptionHtml"></shopify-data>
+                                </div>
+                                <shopify-variant-selector></shopify-variant-selector>
+                                <div class="product-modal__actions">
+                                    <button class="btn-primary btn-large"
+                                        onclick="document.getElementById('cart').addLine(event).showModal();"
+                                        shopify-attr--disabled="!product.selectedOrFirstAvailableVariant.availableForSale">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </shopify-context>
+    </dialog>
+
+    <!-- Shopping Cart -->
+    <shopify-cart id="cart"></shopify-cart>
+
+
+
+    <!-- ===================================
+       BIG FOOTER SECTION
+       =================================== -->
+    <footer class="big-footer">
+        <div class="footer-top">
+            <div class="footer-col">
+                <h4>Services</h4>
+                <a href="#">Wholesale</a>
+                <a href="#">Door Coffee Bar</a>
+                <a href="#">Subscriptions</a>
+                <a href="#">Gifts</a>
+            </div>
+            <div class="footer-col">
+                <h4>Get In Touch</h4>
+                <a href="#">Contact</a>
+                <a href="#">Opportunities</a>
+                <a href="#">Where to Drink</a>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <a href="#">Instagram</a>
+                <a href="#">Facebook</a>
+                <a href="#">WhatsApp</a>
+            </div>
+            <div class="footer-col">
+                <h4>Pay Safely</h4>
+                <div class="payment-icons">
+                    <span>VISA</span>
+                    <span>MC</span>
+                    <span>AMEX</span>
+                    <span>PAYPAL</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-brand-title">
+            AH'S COFFEE
+        </div>
+
+        <div class="footer-bottom">
+            <button class="chat-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+                Chat with us
+            </button>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/carousel.js"></script>
+    <!-- Lazy Load Script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var lazyVideos = [].slice.call(document.querySelectorAll("video.lazy-video"));
+
+            if ("IntersectionObserver" in window) {
+                var lazyVideoObserver = new IntersectionObserver(function (entries, observer) {
+                    entries.forEach(function (video) {
+                        if (video.isIntersecting) {
+                            video.target.play().catch(function (e) {
+                                console.log("Auto-play prevented (lazy):", e)
+                            });
+                        } else {
+                            video.target.pause();
+                        }
+                    });
+                });
+
+                lazyVideos.forEach(function (lazyVideo) {
+                    lazyVideoObserver.observe(lazyVideo);
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
